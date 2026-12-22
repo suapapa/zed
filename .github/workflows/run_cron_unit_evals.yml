@@ -64,7 +64,7 @@ jobs:
         rm -rf ./../.cargo
     - name: run_agent_evals::cron_unit_evals::send_failure_to_slack
       if: ${{ failure() }}
-      uses: slackapi/slack-github-action@b0fa283ad8fea605de13dc3f449259339835fc52
+      uses: slackapi/slack-github-action@0d95c9a7becc1e6e297d76df9bc735c44f4cbcbc
       with:
         method: chat.postMessage
         token: ${{ secrets.SLACK_APP_ZED_UNIT_EVALS_BOT_TOKEN }}

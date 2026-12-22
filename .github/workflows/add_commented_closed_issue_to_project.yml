@@ -21,7 +21,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - id: is-post-close-comment
-        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
         with:
           script: |
             const closedAt = new Date(context.payload.issue.closed_at);
@@ -43,7 +43,7 @@ jobs:
 
       - if: steps.is-post-close-comment.outputs.result == 'true'
         id: check-staff
-        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
         with:
           github-token: ${{ steps.get-app-token.outputs.token }}
           script: |
@@ -77,7 +77,7 @@ jobs:
           echo "::notice::Adding issue #$ISSUE_NUMBER to project (comment by $COMMENT_USER_LOGIN)"
 
       - if: steps.is-post-close-comment.outputs.result == 'true' && steps.check-staff.outputs.result == 'false'
-        uses: actions/add-to-project@244f685bbc3b7adfa8466e08b698b5577571133e # v1.0.2
+        uses: actions/add-to-project@f2c1f1fa649a891be84948ea89b5dfba1526ef05 # v2
         with:
           project-url: https://github.com/orgs/zed-industries/projects/73
           github-token: ${{ steps.get-app-token.outputs.token }}

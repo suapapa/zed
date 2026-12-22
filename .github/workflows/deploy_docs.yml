@@ -124,26 +124,26 @@ jobs:
         fail: true
         jobSummary: false
     - name: deploy_docs::docs_deploy_steps::deploy_to_cf_pages
-      uses: cloudflare/wrangler-action@da0e0dfe58b7a431659754fdf3f186c529afbe65
+      uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0
       with:
         apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         command: pages deploy target/deploy --project-name=${{ steps.resolve-channel.outputs.project_name }} --branch main
     - name: deploy_docs::docs_deploy_steps::upload_install_script
-      uses: cloudflare/wrangler-action@da0e0dfe58b7a431659754fdf3f186c529afbe65
+      uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0
       with:
         apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         command: r2 object put -f script/install.sh zed-open-source-website-assets/install.sh
     - name: deploy_docs::docs_deploy_steps::deploy_docs_worker
-      uses: cloudflare/wrangler-action@da0e0dfe58b7a431659754fdf3f186c529afbe65
+      uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0
       with:
         apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         command: deploy .cloudflare/docs-proxy/src/worker.js
     - name: deploy_docs::docs_deploy_steps::upload_wrangler_logs
       if: always()
-      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
       with:
         name: wrangler_logs
         path: /home/runner/.config/.wrangler/logs/
